@@ -1,0 +1,29 @@
+const copy=JSON.parse(document.querySelector('#page-copy').textContent);
+let language=new URLSearchParams(location.search).get('lang')==='sv'?'sv':'fi';
+const form=document.querySelector('#contact-details'),format=document.querySelector('#format'),age=document.querySelector('#age'),dialog=document.querySelector('#contact-dialog');
+let sending=false;
+function setLanguage(next){language=next;const i=language==='fi'?1:0;document.documentElement.lang=language;document.title=copy.title[i];document.querySelector('#description').content=copy.description[i];document.querySelectorAll('[data-copy]').forEach(el=>{if(copy[el.dataset.copy])el.textContent=copy[el.dataset.copy][i].replaceAll('&amp;','&')});document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));document.querySelectorAll('[data-service-link]').forEach(a=>a.href=a.dataset.serviceLink+'?lang='+language);document.querySelectorAll('[data-course-link]').forEach(a=>a.href='kurssit.html?lang='+language);document.querySelectorAll('[data-contact-link]').forEach(a=>a.href='#intresse');const visual=document.querySelector('.hero-visual');if(visual)visual.setAttribute('aria-label',copy.photo[i]);document.querySelector('.nav').setAttribute('aria-label',copy.navigation[i]);document.querySelector('.lang').setAttribute('aria-label',copy.languages[i]);}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{setLanguage(b.dataset.lang);const u=new URL(location.href);u.searchParams.set('lang',language);if(u.protocol!=='file:')history.replaceState(null,'',u)}));
+if(form&&format&&age){
+function ageVisibility(){
+ const isMental=document.body.dataset.page==='nuoren-urheilijan-arki';
+ const isGroup=['wellbeingGroupTraining','wellbeingTeamTraining'].includes(format.value);
+ const hide=isMental?isGroup:!['smallGroup','privateTraining','friendTraining','tailoredTraining'].includes(format.value);
+ age.hidden=hide;age.disabled=hide;document.querySelector('label[for="age"]').hidden=hide;
+ const group=document.querySelector('#group-name');if(group){group.hidden=!isGroup;group.disabled=!isGroup;document.querySelector('label[for="group-name"]').hidden=!isGroup;}
+}
+format.addEventListener('change',ageVisibility);
+const defaults={'jalkapallovalmennus.html':'smallGroup','nuoren-urheilijan-arki.html':'wellbeingTraining','valmentajien-kehittaminen.html':'coachTraining','raataloity-valmennus.html':'tailoredTraining','kurssit.html':'smallGroup'};
+const requested=new URLSearchParams(location.search).get('service')||document.body.dataset.defaultService||defaults[location.pathname.split('/').pop()];if([...format.options].some(o=>o.value===requested))format.value=requested;
+document.querySelectorAll('[data-format]').forEach(a=>a.addEventListener('click',()=>{format.value=a.dataset.format;ageVisibility()}));
+document.querySelector('#close-success').addEventListener('click',()=>dialog.close());
+form.addEventListener('submit',async e=>{e.preventDefault();if(sending||!form.reportValidity())return;const status=document.querySelector('#send-status'),button=form.querySelector('[type="submit"]');const t=k=>copy[k][language==='fi'?1:0];document.querySelector('#message-subject').value=(language==='fi'?'Yhteydenotto: ':'Kontakt: ')+format.selectedOptions[0].textContent;const payload=new FormData(form);payload.set('valmennusmuoto',format.selectedOptions[0].textContent);if(!age.disabled&&age.value){payload.set(age.tagName==='SELECT'?'ikaryhma':'ika',age.tagName==='SELECT'?age.selectedOptions[0].textContent:age.value);}else{payload.delete('ikaryhma');payload.delete('ika');}sending=true;button.disabled=true;button.textContent=t('sending');status.textContent=t('sending');form.setAttribute('aria-busy','true');try{const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:payload});if(!response.ok){status.textContent=t('sendError');return;}status.textContent='';form.reset();if([...format.options].some(o=>o.value===requested))format.value=requested;ageVisibility();dialog.showModal();document.querySelector('#close-success').focus();}catch{status.textContent=t('sendUnconfirmed');}finally{sending=false;button.disabled=false;button.textContent=t('continueEmail');form.removeAttribute('aria-busy');}});
+ageVisibility();
+}
+setLanguage(language);
+
+const menuButton=document.querySelector('.menu-toggle'),mainNavigation=document.querySelector('#main-navigation');
+function closeMenu(){menuButton.setAttribute('aria-expanded','false');mainNavigation.classList.remove('is-open');}
+menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));mainNavigation.classList.toggle('is-open',open);});
+mainNavigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){closeMenu();menuButton.focus();}});
