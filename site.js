@@ -1,9 +1,15 @@
 const copy=JSON.parse(document.querySelector('#page-copy').textContent);
-let language=new URLSearchParams(location.search).get('lang')==='sv'?'sv':'fi';
+let language=document.documentElement.lang==='sv'?'sv':'fi';
+const pageFile=location.pathname.split('/').pop()||'index.html';
+const pageRoot=language==='sv'?'../':'';
+function localizedHref(file,next=language){return pageRoot+(next==='sv'?'sv/':'')+file;}
+// Older shared ?lang= links still reach their static language page.
+const legacyLanguage=new URLSearchParams(location.search).get('lang');
+if(['fi','sv'].includes(legacyLanguage)&&legacyLanguage!==language&&location.protocol!=='file:'){const u=new URL(localizedHref(pageFile,legacyLanguage),location.href);new URLSearchParams(location.search).forEach((value,key)=>{if(key!=='lang')u.searchParams.set(key,value)});location.replace(u.href);}
 const form=document.querySelector('#contact-details'),format=document.querySelector('#format'),age=document.querySelector('#age'),dialog=document.querySelector('#contact-dialog');
 let sending=false;
-function setLanguage(next){language=next;const i=language==='fi'?1:0;document.documentElement.lang=language;document.title=copy.title[i];document.querySelector('#description').content=copy.description[i];document.querySelectorAll('[data-copy]').forEach(el=>{if(copy[el.dataset.copy])el.textContent=copy[el.dataset.copy][i].replaceAll('&amp;','&')});document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===language)));document.querySelectorAll('[data-service-link]').forEach(a=>a.href=a.dataset.serviceLink+'?lang='+language);document.querySelectorAll('[data-course-link]').forEach(a=>a.href='kurssit.html?lang='+language);document.querySelectorAll('[data-contact-link]').forEach(a=>a.href='#intresse');const visual=document.querySelector('.hero-visual');if(visual)visual.setAttribute('aria-label',copy.photo[i]);document.querySelector('.nav').setAttribute('aria-label',copy.navigation[i]);document.querySelector('.lang').setAttribute('aria-label',copy.languages[i]);}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{setLanguage(b.dataset.lang);const u=new URL(location.href);u.searchParams.set('lang',language);if(u.protocol!=='file:')history.replaceState(null,'',u)}));
+function setLanguage(next){language=next;const i=language==='fi'?1:0;document.documentElement.lang=language;document.title=copy.title[i];document.querySelector('#description').content=copy.description[i];document.querySelectorAll('[data-copy]').forEach(el=>{if(copy[el.dataset.copy])el.textContent=copy[el.dataset.copy][i].replaceAll('&amp;','&')});document.querySelectorAll('[data-service-link]').forEach(a=>a.href=localizedHref(a.dataset.serviceLink));document.querySelectorAll('[data-course-link],[data-courses-link]').forEach(a=>a.href=localizedHref('kurssit.html'));document.querySelectorAll('[data-contact-link]').forEach(a=>a.href='#intresse');const visual=document.querySelector('.hero-visual');if(visual)visual.setAttribute('aria-label',copy.photo[i]);document.querySelector('.nav').setAttribute('aria-label',copy.navigation[i]);document.querySelector('.lang').setAttribute('aria-label',copy.languages[i]);}
+// Language selectors are crawlable anchors, not script-only buttons.
 if(form&&format&&age){
 function ageVisibility(){
  const isMental=document.body.dataset.page==='nuoren-urheilijan-arki';
