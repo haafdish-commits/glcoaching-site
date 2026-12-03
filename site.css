@@ -91,3 +91,4 @@ html{scroll-padding-top:80px}body{overflow-x:clip}.visually-hidden{position:abso
 .burger,.burger::before,.burger::after{display:block;width:22px;height:2px;border-radius:2px;background:var(--ink)}.burger{position:relative}.burger::before,.burger::after{content:"";position:absolute;left:0;transition:transform .2s,top .2s}.burger::before{top:-7px}.burger::after{top:7px}.menu-toggle[aria-expanded=true] .burger{background:transparent}.menu-toggle[aria-expanded=true] .burger::before{top:0;transform:rotate(45deg)}.menu-toggle[aria-expanded=true] .burger::after{top:0;transform:rotate(-45deg)}
 @media(max-width:360px){.top{gap:7px}.top .brand-logo{width:118px}}
 @media(prefers-reduced-motion:reduce){.top::before,.burger::before,.burger::after{transition:none}}
+.format-card .price-lines span,.format-card .price-lines small{display:block}.format-card .price-lines small{font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
