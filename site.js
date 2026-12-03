@@ -33,3 +33,9 @@ function closeMenu(){menuButton.setAttribute('aria-expanded','false');mainNaviga
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));mainNavigation.classList.toggle('is-open',open);});
 mainNavigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){closeMenu();menuButton.focus();}});
+// Close the open menu when tapping outside the header.
+const header=document.querySelector('.top');
+document.addEventListener('click',event=>{if(menuButton.getAttribute('aria-expanded')==='true'&&!header.contains(event.target))closeMenu();});
+// Separate the sticky header from the content once the page has scrolled.
+function markScrolled(){header?.classList?.toggle('is-scrolled',(globalThis.scrollY||0)>4);}
+document.addEventListener('scroll',markScrolled,{passive:true});markScrolled();
