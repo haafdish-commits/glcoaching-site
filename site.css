@@ -107,6 +107,12 @@ button,input,select,textarea{font:inherit}
 .check-list li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border:solid var(--green-ink);border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .aside-line{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:.9375rem}
 .aside-line a{font-weight:600;color:var(--ink)}
+.outside-link{margin-top:14px;font-size:.9375rem;color:var(--muted)}
+.outside-link a{display:inline-block;padding:2px 0;font-weight:600;color:var(--ink)}
+.outside .row{padding-block:0;border-bottom:0}
+.outside .check-list{margin-top:12px}
+.outside .check-list+p{margin-top:8px}
+.outside .button{margin-top:8px}
 
 .philosophy{background:var(--tint)}
 .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px);list-style:none;padding:0;margin-top:36px}
@@ -214,6 +220,7 @@ input,select,textarea{width:100%;min-width:0;min-height:48px;padding:11px 12px;b
 textarea{resize:vertical;min-height:120px}
 [aria-invalid=true]{border-color:#a8231c;border-width:2px}
 .field-error{display:block;margin-top:6px;font-size:.8125rem;font-weight:600;color:#a8231c}
+.field-hint{display:block;margin-bottom:8px;font-size:.8125rem;color:var(--muted)}
 .form-note{font-size:.8125rem}
 .panel .form-reassurance{font-size:.875rem;text-align:center}
 #send-status:empty{display:none}
