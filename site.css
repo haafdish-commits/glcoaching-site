@@ -110,6 +110,10 @@ button,input,select,textarea{font:inherit}
 .outside-link{margin-top:14px;font-size:.9375rem;color:var(--muted)}
 .outside-link a{display:inline-block;padding:2px 0;font-weight:600;color:var(--ink)}
 .outside .row{padding-block:0;border-bottom:0}
+.row-intro{padding-block:clamp(32px,4.5vw,52px);border-bottom:1px solid var(--line)}
+.row-intro p{max-width:38em}
+.row-intro p+p{margin-top:16px}
+.page-action{padding-block:clamp(32px,4.5vw,52px)}
 .outside .check-list{margin-top:12px}
 .outside .check-list+p{margin-top:8px}
 .outside .button{margin-top:8px}

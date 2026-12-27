@@ -26,12 +26,12 @@ function ageVisibility(){
  const isGroup=['wellbeingGroupTraining','wellbeingTeamTraining'].includes(format.value);
  const outside=format.value==='outsideSport';
  if(messageHint){messageHint.hidden=!outside;describe(messageField);}
- const hide=outside||(isMental?isGroup:!['smallGroup','privateTraining','friendTraining','tailoredTraining'].includes(format.value));
+ const hide=outside||(isMental?isGroup:!['footballIndividual','smallGroup'].includes(format.value));
  age.hidden=hide;age.disabled=hide;document.querySelector('label[for="age"]').hidden=hide;
  const group=document.querySelector('#group-name');if(group){group.hidden=!isGroup;group.disabled=!isGroup;document.querySelector('label[for="group-name"]').hidden=!isGroup;}
 }
 format.addEventListener('change',ageVisibility);
-const defaults={'jalkapallovalmennus.html':'smallGroup','nuoren-urheilijan-arki.html':'wellbeingTraining','valmentajien-kehittaminen.html':'coachTraining','raataloity-valmennus.html':'tailoredTraining','kurssit.html':'smallGroup'};
+const defaults={'jalkapallovalmennus.html':'footballIndividual','nuoren-urheilijan-arki.html':'wellbeingTraining','valmentajien-kehittaminen.html':'coachTraining','kurssit.html':'smallGroup'};
 const requested=new URLSearchParams(location.search).get('service')||document.body.dataset.defaultService||defaults[location.pathname.split('/').pop()];if([...format.options].some(o=>o.value===requested))format.value=requested;
 document.querySelectorAll('[data-format]').forEach(a=>a.addEventListener('click',()=>{format.value=a.dataset.format;ageVisibility()}));
 document.querySelector('#close-success').addEventListener('click',()=>dialog.close());
